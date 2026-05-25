@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONWORKS Boxing Club — Bethnal Green, London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Anton&family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0908;
+  --bg-2: #15110f;
+  --ink: #efe9e0;
+  --ink-dim: #8a8378;
+  --blood: #b8201a;
+  --blood-deep: #7a1410;
+  --bone: #d9cdb8;
+  --rust: #6b3a1e;
+  --line: #2a2522;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Spectral', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Film grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+/* Vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%);
+}
+
+.display { font-family: 'Anton', 'Oswald', sans-serif; letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.9; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ============ NAV ============ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10, 9, 8, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.logo-mark svg { width: 28px; height: 28px; }
+.logo-mark .name { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.08em; }
+.logo-mark .est { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); margin-top: 2px; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--blood);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--blood); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--blood);
+  color: var(--ink);
+  border: none;
+  padding: 10px 22px;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--blood-deep); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 57px; left: 0; right: 0; bottom: 0;
+  background: rgba(10,9,8,0.97);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  border-top: 1px solid var(--line);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.mobile-nav a:hover { color: var(--blood); }
+.mobile-nav .nav-cta-mob {
+  background: var(--blood);
+  color: var(--ink);
+  border: none;
+  padding: 14px 32px;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 40px 60px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(184, 32, 26, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0908 0%, #1a0f0d 50%, #0a0908 100%);
+  z-index: -1;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px);
+}
+
+.hero-meta-top {
+  position: absolute;
+  top: 90px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+.hero-meta-top span { display: flex; gap: 8px; align-items: center; }
+.hero-meta-top .dot { width: 6px; height: 6px; background: var(--blood); border-radius: 50%; animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 11px;
+  color: var(--bone);
+}
+.hero-eyebrow .bar { width: 40px; height: 1px; background: var(--blood); }
+
+.hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(60px, 14vw, 220px);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+.hero h1 .accent { color: var(--blood); font-style: italic; }
+.hero h1 .outline {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+
+.hero-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.hero-tag .lede {
+  max-width: 520px;
+  font-family: 'Spectral', serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--bone);
+  font-style: italic;
+}
+.hero-stats {
+  display: flex;
+  gap: 50px;
+}
+.hero-stats .stat-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  color: var(--ink);
+  line-height: 1;
+}
+.hero-stats .stat-num .red { color: var(--blood); }
+.hero-stats .stat-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 6px;
+}
+
+/* ============ MARQUEE ============ */
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #060504;
+  padding: 18px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+.marquee-track {
+  display: inline-block;
+  animation: scroll 35s linear infinite;
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.marquee-track span { margin: 0 30px; color: var(--ink); }
+.marquee-track .ast { color: var(--blood); margin: 0 18px; }
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ SECTION COMMON ============ */
+section { padding: 100px 40px; position: relative; }
+.section-header {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 30px;
+  align-items: end;
+  margin-bottom: 60px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--blood);
+  letter-spacing: 0.1em;
+}
+.section-num .slash { color: var(--ink-dim); }
+.section-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.section-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-align: right;
+  letter-spacing: 0.1em;
+}
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  color: var(--bone);
+}
+.about-text p:first-of-type::first-letter {
+  font-family: 'Anton', sans-serif;
+  font-size: 72px;
+  float: left;
+  line-height: 0.85;
+  padding: 4px 12px 0 0;
+  color: var(--blood);
+}
+.pull-quote {
+  border-left: 3px solid var(--blood);
+  padding: 20px 0 20px 28px;
+  margin: 40px 0;
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pull-quote .cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: 14px;
+}
+
+.about-visual {
+  position: relative;
+  aspect-ratio: 3/4;
+  background:
+    linear-gradient(135deg, var(--bg-2) 0%, #1f1816 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.about-visual::before {
+  content: 'EST. 2009';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--blood);
+  letter-spacing: 0.2em;
+  z-index: 3;
+}
+.about-visual::after {
+  content: 'BETHNAL GREEN — E2';
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.2em;
+  z-index: 3;
+}
+
+/* ============ DISCIPLINES ============ */
+.disciplines {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+}
+.discipline {
+  padding: 40px 30px;
+  border-right: 1px solid var(--line);
+  position: relative;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+.discipline:last-child { border-right: none; }
+.discipline:hover { background: rgba(184, 32, 26, 0.05); }
+.discipline-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--blood);
+  margin-bottom: 30px;
+  letter-spacing: 0.15em;
+}
+.discipline h3 {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+.discipline p {
+  font-size: 14px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+
+/* ============ SCHEDULE ============ */
+.schedule-wrap {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.schedule-head {
+  display: grid;
+  grid-template-columns: 140px repeat(7, 1fr);
+  background: #060504;
+  border-bottom: 1px solid var(--line);
+}
+.schedule-head > div {
+  padding: 16px 14px;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  color: var(--ink-dim);
+  border-right: 1px solid var(--line);
+}
+.schedule-head > div:last-child { border-right: none; }
+.schedule-head > div.day-col { color: var(--ink); }
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 140px repeat(7, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-row > div {
+  padding: 18px 14px;
+  border-right: 1px solid var(--line);
+  min-height: 90px;
+  font-size: 13px;
+}
+.schedule-row > div:last-child { border-right: none; }
+.time-cell {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--blood);
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  background: #060504;
+}
+.session {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.session:hover { background: rgba(184, 32, 26, 0.08); }
+.session .title {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.session .coach {
+  font-size: 11px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+.session.empty {
+  background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 16px);
+}
+
+/* tag colors */
+.tag-fund { border-left: 3px solid var(--blood); }
+.tag-spar { border-left: 3px solid var(--bone); }
+.tag-comp { border-left: 3px solid var(--rust); }
+.tag-cond { border-left: 3px solid #4a6a3a; }
+.tag-wom  { border-left: 3px solid #a8843f; }
+
+.legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-item .swatch { width: 16px; height: 3px; }
+
+/* ============ COACHES ============ */
+.coaches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.coach-card {
+  background: var(--bg);
+  padding: 36px 30px;
+  position: relative;
+  transition: background 0.3s;
+}
+.coach-card:hover { background: var(--bg-2); }
+.coach-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--blood);
+  letter-spacing: 0.15em;
+  margin-bottom: 30px;
+}
+.coach-portrait {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: linear-gradient(135deg, #2a2220 0%, #15110f 100%);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.coach-portrait svg { width: 100%; height: 100%; }
+.coach-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.coach-role {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  color: var(--blood);
+  margin-bottom: 18px;
+}
+.coach-bio {
+  font-size: 14px;
+  color: var(--bone);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.coach-record {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.coach-record b { color: var(--ink); }
+
+/* ============ MEMBERSHIP ============ */
+.membership {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.tier {
+  background: var(--bg);
+  padding: 40px 36px;
+  position: relative;
+}
+.tier.featured {
+  background: linear-gradient(180deg, #1a0c0b 0%, var(--bg) 100%);
+}
+.tier.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: 0; right: 0;
+  background: var(--blood);
+  color: var(--ink);
+  padding: 6px 14px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+.tier-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.tier-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 30px;
+}
+.tier-price {
+  font-family: 'Anton', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.tier-price .currency { color: var(--blood); font-size: 36px; vertical-align: top; }
+.tier-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 30px;
+}
+.tier-features {
+  list-style: none;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+.tier-features li {
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--bone);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.tier-features li::before {
+  content: '+';
+  color: var(--blood);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.tier-features li.no::before { content: '−'; color: var(--ink-dim); }
+.tier-cta {
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 16px;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tier-cta:hover {
+  background: var(--blood);
+  border-color: var(--blood);
+}
+.tier.featured .tier-cta {
+  background: var(--blood);
+  border-color: var(--blood);
+}
+.tier.featured .tier-cta:hover {
+  background: var(--blood-deep);
+  border-color: var(--blood-deep);
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.testimonial {
+  border: 1px solid var(--line);
+  padding: 36px 30px;
+  position: relative;
+  background: var(--bg-2);
+}
+.testimonial::before {
+  content: '"';
+  position: absolute;
+  top: 0; right: 24px;
+  font-family: 'Anton', sans-serif;
+  font-size: 140px;
+  color: var(--blood);
+  line-height: 1;
+  opacity: 0.3;
+}
+.testimonial-stars {
+  color: var(--blood);
+  letter-spacing: 4px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.testimonial-text {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--bone);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+.testimonial-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.testimonial-author .name {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  font-weight: 600;
+}
+.testimonial-author .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ============ BOOKING ============ */
+.booking {
+  background: linear-gradient(180deg, var(--bg) 0%, #1a0c0b 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+.booking-headline h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+.booking-headline h2 .red { color: var(--blood); }
+.booking-headline p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--bone);
+  margin-bottom: 30px;
+  max-width: 460px;
+}
+.booking-list {
+  list-style: none;
+  margin-top: 36px;
+}
+.booking-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--bone);
+}
+.booking-list li .ic {
+  width: 24px; height: 24px;
+  border: 1px solid var(--blood);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  color: var(--blood);
+  flex-shrink: 0;
+}
+
+.booking-form {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 40px;
+}
+.form-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.form-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--blood);
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 10px;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  color: var(--ink);
+  font-family: 'Spectral', serif;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--blood);
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6z' fill='%23b8201a'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  padding-right: 20px;
+  cursor: pointer;
+}
+.field select option { background: var(--bg-2); color: var(--ink); }
+.field textarea { resize: vertical; min-height: 80px; }
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 24px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+.checkbox-row input { margin-top: 2px; accent-color: var(--blood); }
+
+.form-submit {
+  width: 100%;
+  background: var(--blood);
+  color: var(--ink);
+  border: none;
+  padding: 20px;
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit:hover { background: var(--blood-deep); }
+.form-submit::after {
+  content: '→';
+  margin-left: 12px;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.form-submit:hover::after { transform: translateX(6px); }
+
+.form-success {
+  display: none;
+  padding: 30px;
+  border: 1px solid var(--blood);
+  background: rgba(184, 32, 26, 0.08);
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--ink);
+}
+.form-success.show { display: block; }
+.form-success .big {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  color: var(--blood);
+  margin-bottom: 10px;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: #060504;
+  padding: 80px 40px 30px;
+  border-top: 1px solid var(--line);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand .logo-mark { margin-bottom: 24px; }
+.footer-brand p {
+  font-size: 14px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+  max-width: 360px;
+}
+.footer-col h4 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  color: var(--blood);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 13px;
+  font-family: 'Spectral', serif;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--ink); }
+.footer-col address {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.7;
+  font-family: 'Spectral', serif;
+}
+.footer-col address strong { color: var(--ink); font-weight: 600; }
+
+.footer-bottom {
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+.footer-bottom .socials { display: flex; gap: 20px; }
+.footer-bottom .socials a { color: var(--ink-dim); text-decoration: none; }
+.footer-bottom .socials a:hover { color: var(--blood); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .about-grid, .booking-grid { grid-template-columns: 1fr; gap: 50px; }
+  .discipline-grid { grid-template-columns: repeat(2, 1fr); }
+  .discipline:nth-child(2) { border-right: none; }
+  .discipline:nth-child(1), .discipline:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .coaches-grid, .pricing-grid, .testimonials { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .schedule-head, .schedule-row { grid-template-columns: 100px repeat(7, 1fr); font-size: 11px; }
+  .schedule-row > div { padding: 12px 8px; min-height: 70px; }
+  .session .title { font-size: 11px; }
+  .session .coach { font-size: 10px; }
+}
+@media (max-width: 720px) {
+  nav { padding: 12px 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-cta { display: none; }
+  section { padding: 60px 20px; }
+  .hero { padding: 100px 20px 50px; }
+  .hero-meta-top { left: 20px; right: 20px; flex-direction: column; gap: 8px; }
+  .section-header { grid-template-columns: 1fr; gap: 12px; }
+  .section-meta { text-align: left; }
+  .discipline-grid { grid-template-columns: 1fr; }
+  .discipline { border-right: none; border-bottom: 1px solid var(--line); }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; }
+  .schedule-wrap { overflow-x: auto; }
+  .schedule-head, .schedule-row { min-width: 800px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .hero-stats .stat-num { font-size: 32px; }
+  footer { padding: 50px 20px 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-mark">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M5 5 L35 5 L35 12 L22 12 L22 35 L18 35 L18 12 L5 12 Z" fill="#efe9e0"/>
+      <rect x="0" y="36" width="40" height="3" fill="#b8201a"/>
+    </svg>
+    <div>
+      <div class="name">IRONWORKS</div>
+      <div class="est">BOXING CLUB · EST. 2009</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">The Gym</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">First Session — Free</button>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMenu()">The Gym</a>
+  <a href="#schedule" onclick="closeMenu()">Schedule</a>
+  <a href="#coaches" onclick="closeMenu()">Coaches</a>
+  <a href="#membership" onclick="closeMenu()">Membership</a>
+  <a href="#book" onclick="closeMenu()">Book</a>
+  <button class="nav-cta-mob" onclick="closeMenu(); document.getElementById('book').scrollIntoView({behavior:'smooth'})">First Session — Free</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-meta-top">
+    <span><span class="dot"></span>OPEN · MON–SAT 06:00–22:30</span>
+    <span>51.5274°N / 0.0552°W — UNIT 4B, ARCH 218</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="bar"></span>
+      <span>Bethnal Green · East London · Since 2009</span>
+    </div>
+    <h1>
+      Hit Hard.<br>
+      <span class="accent">Move Smart.</span><br>
+      <span class="outline">Stay Honest.</span>
+    </h1>
+    <div class="hero-tag">
+      <p class="lede">
+        A working boxing gym tucked under the railway arches of Bethnal Green. No mirrors, no chrome, no music videos — just heavy bags, fair coaching, and people who turn up.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num"><span class="red">16</span>yrs</div>
+          <div class="stat-lbl">Open since '09</div>
+        </div>
+        <div>
+          <div class="stat-num">42</div>
+          <div class="stat-lbl">Active members</div>
+        </div>
+        <div>
+          <div class="stat-num">9</div>
+          <div class="stat-lbl">Amateur titles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Footwork</span><span class="ast">✦</span>
+    <span>Heavy Bag</span><span class="ast">✦</span>
+    <span>Sparring</span><span class="ast">✦</span>
+    <span>Pad Work</span><span class="ast">✦</span>
+    <span>Conditioning</span><span class="ast">✦</span>
+    <span>Strength</span><span class="ast">✦</span>
+    <span>Discipline</span><span class="ast">✦</span>
+    <span>Footwork</span><span class="ast">✦</span>
+    <span>Heavy Bag</span><span class="ast">✦</span>
+    <span>Sparring</span><span class="ast">✦</span>
+    <span>Pad Work</span><span class="ast">✦</span>
+    <span>Conditioning</span><span class="ast">✦</span>
+    <span>Strength</span><span class="ast">✦</span>
+    <span>Discipline</span><span class="ast">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-num">01 <span class="slash">/</span> 06</div>
+    <div class="section-title">The Gym</div>
+    <div class="section-meta">EAST LONDON<br>BETHNAL GREEN E2 9DA</div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Ironworks was opened in 2009 by Daniel "Danny" Whelan, a former Southern Counties light-welterweight, in a railway arch that used to house a metalwork shop — hence the name, and the floor stains we never bothered to scrub out. The space is small. The kit is honest. Everything we own has been earned.</p>
+      <p>We coach amateur and recreational boxers, complete beginners, and the occasional white-collar fighter preparing for charity matches. There is no franchise, no corporate scheme, no app to track your "wellness journey". You sign a card on the wall, you turn up, you do the work.</p>
+      <div class="pull-quote">
+        "Boxing isn't about being the loudest in the room. It's about being the most honest one. The bag knows when you're lying."
+        <span class="cite">— Danny Whelan, Head Coach</span>
+      </div>
+      <p>Members range from 14 to 67. We run a junior programme on Saturday mornings, a women-only fundamentals class twice a week, and open sparring on Thursday evenings (gumshield, headguard, written sign-off required). Sessions are capped at 12 to keep the coaching real.</p>
+    </div>
+    <div class="about-visual">
+      <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bagGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3a2a25"/>
+            <stop offset="100%" stop-color="#0d0807"/>
+          </linearGradient>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1310"/>
+            <stop offset="100%" stop-color="#0a0908"/>
+          </linearGradient>
+          <pattern id="bricks" x="0" y="0" width="60" height="30" patternUnits="userSpaceOnUse">
+            <rect width="60" height="30" fill="#1a1210"/>
+            <rect x="0" y="0" width="58" height="14" fill="#241914"/>
+            <rect x="30" y="15" width="28" height="14" fill="#241914"/>
+            <rect x="0" y="15" width="28" height="14" fill="#241914"/>
+          </pattern>
+        </defs>
+        <!-- Brick wall background -->
+        <rect width="400" height="533" fill="url(#bricks)" opacity="0.6"/>
+        <!-- Ceiling beam -->
+        <rect x="0" y="40" width="400" height="12" fill="#0a0807"/>
+        <rect x="0" y="50" width="400" height="2" fill="#1f1815"/>
+        <!-- Hanging chains -->
+        <line x1="120" y1="52" x2="120" y2="170" stroke="#3a3330" stroke-width="2"/>
+        <line x1="200" y1="52" x2="200" y2="140" stroke="#3a3330" stroke-width="2"/>
+        <line x1="280" y1="52" x2="280" y2="160" stroke="#3a3330" stroke-width="2"/>
+        <!-- Heavy bags -->
+        <rect x="100" y="170" width="40" height="180" rx="6" fill="url(#bagGrad)"/>
+        <rect x="100" y="170" width="40" height="20" fill="#5a3a2a"/>
+        <ellipse cx="120" cy="350" rx="20" ry="6" fill="#0a0807"/>
+        <rect x="180" y="140" width="40" height="200" rx="6" fill="url(#bagGrad)"/>
+        <rect x="180" y="140" width="40" height="20" fill="#5a3a2a"/>
+        <ellipse cx="200" cy="340" rx="20" ry="6" fill="#0a0807"/>
+        <rect x="260" y="160" width="40" height="190" rx="6" fill="url(#bagGrad)"/>
+        <rect x="260" y="160" width="40" height="20" fill="#5a3a2a"/>
+        <ellipse cx="280" cy="350" rx="20" ry="6" fill="#0a0807"/>
+        <!-- Bag wear lines -->
+        <line x1="105" y1="240" x2="135" y2="240" stroke="#1a0f0c" stroke-width="1" opacity="0.6"/>
+        <line x1="105" y1="270" x2="135" y2="270" stroke="#1a0f0c" stroke-width="1" opacity="0.6"/>
+        <line x1="185" y1="220" x2="215" y2="220" stroke="#1a0f0c" stroke-width="1" opacity="0.6"/>
+        <line x1="265" y1="230" x2="295" y2="230" stroke="#1a0f0c" stroke-width="1" opacity="0.6"/>
+        <!-- Floor -->
+        <rect x="0" y="400" width="400" height="133" fill="#15110f"/>
+        <rect x="0" y="400" width="400" height="2" fill="#2a2522"/>
+        <!-- Floor planks -->
+        <line x1="0" y1="430" x2="400" y2="430" stroke="#0a0807" stroke-width="1"/>
+        <line x1="0" y1="465" x2="400" y2="465" stroke="#0a0807" stroke-width="1"/>
+        <line x1="0" y1="500" x2="400" y2="500" stroke="#0a0807" stroke-width="1"/>
+        <!-- Red corner light effect -->
+        <ellipse cx="350" cy="100" rx="120" ry="80" fill="#b8201a" opacity="0.15"/>
+        <!-- Boxing gloves on hook -->
+        <rect x="20" y="80" width="3" height="20" fill="#3a3330"/>
+        <ellipse cx="22" cy="105" rx="14" ry="11" fill="#b8201a"/>
+        <ellipse cx="22" cy="108" rx="14" ry="8" fill="#7a1410"/>
+        <ellipse cx="34" cy="108" rx="14" ry="11" fill="#b8201a"/>
+        <ellipse cx="34" cy="111" rx="14" ry="8" fill="#7a1410"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section class="disciplines">
+  <div class="section-header">
+    <div class="section-num">02 <span class="slash">/</span> 06</div>
+    <div class="section-title">What We Train</div>
+    <div class="section-meta">FOUR PROGRAMMES<br>ALL LEVELS</div>
+  </div>
+  <div class="discipline-grid">
+    <div class="discipline">
+      <div class="discipline-icon">⌬ A.01</div>
+      <h3>Fundamentals</h3>
+      <p>Stance, guard, the four punches, footwork drills. For complete beginners or anyone returning after a long break. No sparring, no pressure — technique first.</p>
+    </div>
+    <div class="discipline">
+      <div class="discipline-icon">⌬ A.02</div>
+      <h3>Pad &amp; Bag</h3>
+      <p>The bread and butter. Combinations called on the pads, defensive drills, footwork under fatigue. Open to anyone who has cleared fundamentals.</p>
+    </div>
+    <div class="discipline">
+      <div class="discipline-icon">⌬ A.03</div>
+      <h3>Sparring</h3>
+      <p>Controlled, supervised, gumshield and headguard mandatory. Sign-off from a coach required. Light technical or competition-level depending on the night.</p>
+    </div>
+    <div class="discipline">
+      <div class="discipline-icon">⌬ A.04</div>
+      <h3>Conditioning</h3>
+      <p>Skipping, road work, circuits, weighted carries. The boring stuff that makes the difference at round three. No music — just the clock.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-header">
+    <div class="section-num">03 <span class="slash">/</span> 06</div>
+    <div class="section-title">Weekly Schedule</div>
+    <div class="section-meta">EFFECTIVE 01 MAY 2026<br>SESSIONS CAPPED AT 12</div>
+  </div>
+  <div class="schedule-wrap">
+    <div class="schedule-head">
+      <div></div>
+      <div class="day-col">Monday</div>
+      <div class="day-col">Tuesday</div>
+      <div class="day-col">Wednesday</div>
+      <div class="day-col">Thursday</div>
+      <div class="day-col">Friday</div>
+      <div class="day-col">Saturday</div>
+      <div class="day-col">Sunday</div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">06:30 – 07:30</div>
+      <div class="session tag-cond"><div class="title">Sunrise Conditioning</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session empty"></div>
+      <div class="session tag-cond"><div class="title">Sunrise Conditioning</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session empty"></div>
+      <div class="session tag-cond"><div class="title">Sunrise Conditioning</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">12:30 – 13:30</div>
+      <div class="session tag-spar"><div class="title">Lunch Pad Work</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session tag-fund"><div class="title">Fundamentals</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session tag-spar"><div class="title">Lunch Pad Work</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session tag-fund"><div class="title">Fundamentals</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session tag-spar"><div class="title">Lunch Pad Work</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">17:30 – 18:30</div>
+      <div class="session tag-wom"><div class="title">Women's Boxing</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session tag-fund"><div class="title">Beginners</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session tag-wom"><div class="title">Women's Boxing</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session tag-fund"><div class="title">Beginners</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session tag-cond"><div class="title">Friday Circuits</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">19:00 – 20:30</div>
+      <div class="session tag-spar"><div class="title">Pad &amp; Bag</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session tag-comp"><div class="title">Competition Squad</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session tag-spar"><div class="title">Pad &amp; Bag</div><div class="coach">w/ Mick Doyle</div></div>
+      <div class="session tag-spar" style="border-left-color:#b8201a"><div class="title">Open Sparring</div><div class="coach">supervised · sign-off req.</div></div>
+      <div class="session tag-spar"><div class="title">Pad &amp; Bag</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">10:00 – 11:30</div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session tag-fund"><div class="title">Juniors (14–17)</div><div class="coach">w/ Aisha Okafor</div></div>
+      <div class="session tag-spar"><div class="title">Open Gym</div><div class="coach">all members welcome</div></div>
+    </div>
+
+    <div class="schedule-row">
+      <div class="time-cell">12:00 – 13:30</div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session empty"></div>
+      <div class="session tag-comp"><div class="title">Competition Squad</div><div class="coach">w/ Danny Whelan</div></div>
+      <div class="session empty"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="swatch" style="background:#b8201a"></span>FUNDAMENTALS</div>
+    <div class="legend-item"><span class="swatch" style="background:#d9cdb8"></span>PAD &amp; SPARRING</div>
+    <div class="legend-item"><span class="swatch" style="background:#6b3a1e"></span>COMPETITION</div>
+    <div class="legend-item"><span class="swatch" style="background:#4a6a3a"></span>CONDITIONING</div>
+    <div class="legend-item"><span class="swatch" style="background:#a8843f"></span>WOMEN-ONLY</div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches">
+  <div class="section-header">
+    <div class="section-num">04 <span class="slash">/</span> 06</div>
+    <div class="section-title">The Coaches</div>
+    <div class="section-meta">ENGLAND BOXING<br>LEVEL 2 CERTIFIED</div>
+  </div>
+  <div class="coaches-grid">
+    <div class="coach-card">
+      <div class="coach-num">№ 01 — HEAD COACH</div>
+      <div class="coach-portrait">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="p1" cx="0.5" cy="0.3"><stop offset="0%" stop-color="#3a2c26"/><stop offset="100%" stop-color="#0a0807"/></radialGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#p1)"/>
+          <circle cx="100" cy="80" r="32" fill="#5a4238"/>
+          <path d="M50 200 Q50 130 100 130 Q150 130 150 200 Z" fill="#5a4238"/>
+          <rect x="60" y="195" width="80" height="5" fill="#15110f"/>
+          <ellipse cx="100" cy="60" rx="34" ry="14" fill="#2a1d18"/>
+          <line x1="80" y1="92" x2="120" y2="92" stroke="#0a0807" stroke-width="2"/>
+          <circle cx="88" cy="78" r="2" fill="#0a0807"/>
+          <circle cx="112" cy="78" r="2" fill="#0a0807"/>
+          <rect x="0" y="0" width="200" height="200" fill="#b8201a" opacity="0.06"/>
+        </svg>
+      </div>
+      <div class="coach-name">Danny Whelan</div>
+      <div class="coach-role">Founder · Head Coach</div>
+      <div class="coach-bio">Former Southern Counties light-welterweight champion (2003–05). Coaches sparring, competition squad, and pad work. Notoriously fussy about footwork. Refuses to teach anyone holding their phone.</div>
+      <div class="coach-record"><b>RECORD</b> 18W (7 KO) — 4L — 1D · <b>LICENSE</b> ENG Boxing L2</div>
+    </div>
+
+    <div class="coach-card">
+      <div class="coach-num">№ 02 — SENIOR COACH</div>
+      <div class="coach-portrait">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="p2" cx="0.5" cy="0.3"><stop offset="0%" stop-color="#3a2820"/><stop offset="100%" stop-color="#0a0807"/></radialGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#p2)"/>
+          <circle cx="100" cy="78" r="32" fill="#4a342a"/>
+          <path d="M50 200 Q50 128 100 128 Q150 128 150 200 Z" fill="#4a342a"/>
+          <rect x="55" y="195" width="90" height="5" fill="#15110f"/>
+          <path d="M70 65 Q100 50 130 65 L130 80 Q100 70 70 80 Z" fill="#1a1410"/>
+          <circle cx="88" cy="80" r="2" fill="#0a0807"/>
+          <circle cx="112" cy="80" r="2" fill="#0a0807"/>
+          <path d="M85 90 Q100 95 115 90" stroke="#0a0807" stroke-width="1.5" fill="none"/>
+          <line x1="78" y1="100" x2="90" y2="103" stroke="#2a1d18" stroke-width="2"/>
+          <line x1="110" y1="103" x2="122" y2="100" stroke="#2a1d18" stroke-width="2"/>
+          <rect x="0" y="0" width="200" height="200" fill="#b8201a" opacity="0.04"/>
+        </svg>
+      </div>
+      <div class="coach-name">Aisha Okafor</div>
+      <div class="coach-role">Women's &amp; Juniors</div>
+      <div class="coach-bio">Two-time London Region featherweight finalist. Joined Ironworks in 2018. Runs the women-only programme and the Saturday juniors. Patient with beginners, ruthless with combinations on the pads.</div>
+      <div class="coach-record"><b>RECORD</b> 14W (3 KO) — 3L · <b>LICENSE</b> ENG Boxing L2 · Safeguarding cert.</div>
+    </div>
+
+    <div class="coach-card">
+      <div class="coach-num">№ 03 — STRENGTH &amp; COND.</div>
+      <div class="coach-portrait">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="p3" cx="0.5" cy="0.3"><stop offset="0%" stop-color="#3a3028"/><stop offset="100%" stop-color="#0a0807"/></radialGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#p3)"/>
+          <circle cx="100" cy="78" r="30" fill="#6a5040"/>
+          <path d="M48 200 Q48 130 100 130 Q152 130 152 200 Z" fill="#6a5040"/>
+          <rect x="58" y="195" width="84" height="5" fill="#15110f"/>
+          <path d="M72 60 Q100 48 128 60 Q128 70 100 65 Q72 70 72 60 Z" fill="#8a7060"/>
+          <path d="M70 70 Q100 58 130 70 L130 78 Q100 68 70 78 Z" fill="#5a4030"/>
+          <circle cx="88" cy="82" r="2" fill="#0a0807"/>
+          <circle cx="112" cy="82" r="2" fill="#0a0807"/>
+          <line x1="86" y1="94" x2="114" y2="94" stroke="#0a0807" stroke-width="2"/>
+          <rect x="0" y="0" width="200" height="200" fill="#b8201a" opacity="0.05"/>
+        </svg>
+      </div>
+      <div class="coach-name">Mick Doyle</div>
+      <div class="coach-role">Conditioning Coach</div>
+      <div class="coach-bio">Ex-British Army PT instructor, 22 years. Runs the early-morning conditioning blocks and the Friday circuits. Known for the phrase "if you're talking, you're not working." Members love him. Eventually.</div>
+      <div class="coach-record"><b>QUAL.</b> Level 3 S&amp;C · APMP-certified · 19 yrs coaching</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="membership">
+  <div class="section-header">
+    <div class="section-num">05 <span class="slash">/</span> 06</div>
+    <div class="section-title">Membership</div>
+    <div class="section-meta">NO JOINING FEE<br>CANCEL ANY TIME · 30 DAYS</div>
+  </div>
+  <div class="pricing-grid">
+    <div class="tier">
+      <div class="tier-name">Drop-In</div>
+      <div class="tier-tag">PAY AS YOU TRAIN</div>
+      <div class="tier-price"><span class="currency">£</span>15</div>
+      <div class="tier-period">PER SESSION</div>
+      <ul class="tier-features">
+        <li>Any single class</li>
+        <li>No commitment</li>
+        <li>Hand wraps included</li>
+        <li class="no">No locker access</li>
+        <li class="no">No open-gym hours</li>
+      </ul>
+      <button class="tier-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book a session</button>
+    </div>
+
+    <div class="tier featured">
+      <div class="tier-name">Standard</div>
+      <div class="tier-tag">MOST MEMBERS PICK THIS</div>
+      <div class="tier-price"><span class="currency">£</span>89</div>
+      <div class="tier-period">PER MONTH · ROLLING</div>
+      <ul class="tier-features">
+        <li>Unlimited classes</li>
+        <li>Open-gym hours included</li>
+        <li>Sparring eligible (after sign-off)</li>
+        <li>Locker access</li>
+        <li>10% off in-house kit shop</li>
+      </ul>
+      <button class="tier-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Start with a free session</button>
+    </div>
+
+    <div class="tier">
+      <div class="tier-name">Squad</div>
+      <div class="tier-tag">COMPETITIVE MEMBERS</div>
+      <div class="tier-price"><span class="currency">£</span>140</div>
+      <div class="tier-period">PER MONTH</div>
+      <ul class="tier-features">
+        <li>Everything in Standard</li>
+        <li>Competition squad sessions</li>
+        <li>One-to-one pads (2× monthly)</li>
+        <li>Tournament corner-work</li>
+        <li>Strength &amp; conditioning plan</li>
+      </ul>
+      <button class="tier-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Speak to a coach</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-header">
+    <div class="section-num">06 <span class="slash">/</span> 06</div>
+    <div class="section-title">What Members Say</div>
+    <div class="section-meta">GOOGLE · 4.9 ★ (213 REV.)<br>VERIFIED RESIDENTS · BETHNAL GREEN</div>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Walked in eight months ago having never thrown a punch. Aisha had me sparring lightly by month four — properly, not "let her win" sparring. Best decision I made all year. The gym smells faintly of liniment and I'm fine with that.</p>
+      <div class="testimonial-author">
+        <div class="name">Hannah Pritchard</div>
+        <div class="meta">MEMBER · 8 MO.</div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Trained at three other London gyms before this one. Two were obsessed with selling protein. The third had so many mirrors I forgot what my own face looked like. Ironworks is the real thing. Coaching is sharp, ego is left at the door.</p>
+      <div class="testimonial-author">
+        <div class="name">Tom Edgeworth</div>
+        <div class="meta">SQUAD · 2 YRS</div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">My son's been in the juniors programme for fourteen months. He's grown up, in the proper sense. Discipline, posture, looking adults in the eye. Aisha is brilliant with the kids and the price is more than fair.</p>
+      <div class="testimonial-author">
+        <div class="name">Dave Mansfield</div>
+        <div class="meta">PARENT · JUNIORS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="booking">
+  <div class="booking-grid">
+    <div class="booking-headline">
+      <h2>First Session<br><span class="red">On the House.</span></h2>
+      <p>Pick a class. Turn up ten minutes early. We'll lend you wraps and walk you through it. No card details, no contracts, no obligation. If it's not for you, we'll shake your hand and that's that.</p>
+      <ul class="booking-list">
+        <li><span class="ic">→</span>Free 60-minute fundamentals session</li>
+        <li><span class="ic">→</span>Wraps and gloves provided</li>
+        <li><span class="ic">→</span>Speak to a coach before you commit</li>
+        <li><span class="ic">→</span>No card, no contract, no pressure</li>
+      </ul>
+    </div>
+
+    <form class="booking-form" id="bookForm" onsubmit="handleSubmit(event)">
+      <div class="form-title">Reserve Your Spot</div>
+      <div class="form-sub">— USUALLY CONFIRMED WITHIN 4 HOURS</div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" required placeholder="James">
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" required placeholder="Carter">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" required placeholder="james@example.com">
+      </div>
+
+      <div class="field">
+        <label>Phone</label>
+        <input type="tel" required placeholder="07_ _ _ _ _ _ _ _ _ _">
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Preferred Class</label>
+          <select required>
+            <option value="">— Select —</option>
+            <option>Fundamentals (Tue / Thu · 17:30)</option>
+            <option>Lunch Pad Work (Mon / Wed / Fri · 12:30)</option>
+            <option>Pad &amp; Bag (Mon / Wed / Fri · 19:00)</option>
+            <option>Women's Boxing (Mon / Wed · 17:30)</option>
+            <option>Conditioning (Mon / Wed / Fri · 06:30)</option>
+            <option>Juniors 14–17 (Sat · 10:00)</option>
+            <option>Not sure — call me</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Experience</label>
+          <select required>
+            <option value="">— Select —</option>
+            <option>Total beginner</option>
+            <option>Hit a bag a few times</option>
+            <option>Returning after a break</option>
+            <option>1–2 years training</option>
+            <option>Competing or have competed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Anything we should know? (Optional)</label>
+        <textarea placeholder="Old injuries, specific goals, who recommended us…"></textarea>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" required id="ack">
+        <label for="ack">I'm over 16 (or have a guardian's consent) and have no medical condition that would make boxing unsafe without prior consultation.</label>
+      </div>
+
+      <button type="submit" class="form-submit">Book My Free Session</button>
+
+      <div class="form-success" id="success">
+        <span class="big">✓ Booked</span>
+        You'll get a confirmation by email shortly.<br>Welcome to Ironworks.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo-mark">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M5 5 L35 5 L35 12 L22 12 L22 35 L18 35 L18 12 L5 12 Z" fill="#efe9e0"/>
+          <rect x="0" y="36" width="40" height="3" fill="#b8201a"/>
+        </svg>
+        <div>
+          <div class="name">IRONWORKS</div>
+          <div class="est">BOXING CLUB · EST. 2009</div>
+        </div>
+      </a>
+      <p>A working boxing gym under the arches at Bethnal Green. Founded 2009 by Danny Whelan. Honest coaching, fair prices, no nonsense.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <address>
+        <strong>Unit 4B, Arch 218</strong><br>
+        Three Colts Lane<br>
+        Bethnal Green<br>
+        London E2 9DA
+      </address>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:gym@ironworksboxing.co.uk">gym@ironworksboxing.co.uk</a></li>
+        <li><a href="tel:+442072234411">020 7223 4411</a></li>
+        <li><a href="#">Press &amp; enquiries</a></li>
+        <li><a href="#">Hire the gym</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <address>
+        <strong>Mon–Fri</strong> 06:00 – 22:30<br>
+        <strong>Saturday</strong> 09:00 – 16:00<br>
+        <strong>Sunday</strong> 10:00 – 14:00<br>
+        <em style="color:var(--ink-dim);">Bank holidays — see Instagram</em>
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2009–2026 IRONWORKS BOXING CLUB LTD · Co. No. 06887421 · Affiliated to England Boxing</div>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Strava Club</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('bookForm');
+  form.querySelectorAll('.field, .form-row, .checkbox-row, .form-submit, .form-title, .form-sub').forEach(el => el.style.display = 'none');
+  document.getElementById('success').classList.add('show');
+}
+
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const nav = document.getElementById('mobileNav');
+  btn.classList.toggle('open');
+  nav.classList.toggle('open');
+  document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+}
+
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Smooth fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(s => {
+  s.style.opacity = '0';
+  s.style.transform = 'translateY(20px)';
+  s.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  observer.observe(s);
+});
+</script>
+
+</body>
+</html>
